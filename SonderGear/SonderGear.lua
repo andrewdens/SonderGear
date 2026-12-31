@@ -1,5 +1,5 @@
 local function export()
-    local fields = {"SG1", UnitName("player")}
+    local fields = {"SG1", (UnitName("player"))}
     for slot = 1, 18 do
         local link = GetInventoryItemLink("player", slot)
         if link then
@@ -46,7 +46,8 @@ SlashCmdList.SONDERGEAR = function()
         local edit = CreateFrame("EditBox", nil, box, "InputBoxTemplate")
         edit:SetSize(414, 30)
         edit:SetPoint("CENTER")
-        edit:SetMaxLetters(0)
+        edit:SetMaxLetters(4096)
+        edit:SetMaxBytes(4096)
         edit:SetScript("OnEscapePressed", function() box:Hide() end)
         edit:SetScript("OnMouseUp", function(self) self:HighlightText() end)
         box.edit = edit
