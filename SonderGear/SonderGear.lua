@@ -1,5 +1,8 @@
 local function export()
-    local fields = {"SG1", (UnitName("player"))}
+    local first, surname = UnitName("player")
+    local name = first
+    if surname and surname ~= "" then name = first .. " " .. surname end
+    local fields = {"SG1", name}
     for slot = 1, 18 do
         local link = GetInventoryItemLink("player", slot)
         if link then
